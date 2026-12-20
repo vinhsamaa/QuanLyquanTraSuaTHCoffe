@@ -1,6 +1,7 @@
-/*View, hàm và thủ tục lưu trữ*/
+/* =====================================================================
+   TH Coffee and Tea - Phần 3: Hàm, thủ tục lưu trữ và view
 
-
+   ===================================================================== */
 USE THCoffeeTea;
 GO
 
@@ -8,7 +9,7 @@ GO
    A. HÀM
    ===================================================================== */
 
--- A1. Hạng thành viên theo điểm tích lũy 
+-- A1. Hạng thành viên theo điểm tích lũy (ngưỡng do nhóm tự đặt)
 CREATE OR ALTER FUNCTION dbo.fn_HangThanhVien (@Diem INT)
 RETURNS NVARCHAR(20)
 AS
@@ -21,10 +22,10 @@ GO
 
 -- A2. Giá 1 ly theo size. Trả về NULL nếu món không bán, hết hàng hoặc không có size đó
 CREATE OR ALTER FUNCTION dbo.fn_GiaSanPham (@MaSanPham INT, @KichCo CHAR(1))
-RETURNS DECIMAL(10,0)
+RETURNS DECIMAL(11,2)
 AS
 BEGIN
-    DECLARE @gia DECIMAL(10,0);
+    DECLARE @gia DECIMAL(11,2);
     SELECT @gia = CASE WHEN @KichCo = 'M' THEN sp.GiaSizeM
                        WHEN @KichCo = 'L' THEN sp.GiaSizeL END
     FROM SAN_PHAM sp
@@ -36,12 +37,12 @@ BEGIN
 END;
 GO
 
--- A3. Tổng tiền topping của 1 ly 
+-- A3. Tổng tiền topping của 1 ly (một dòng chi tiết)
 CREATE OR ALTER FUNCTION dbo.fn_TongTienTopping (@MaChiTietHD INT)
-RETURNS DECIMAL(12,0)
+RETURNS DECIMAL(11,2)
 AS
 BEGIN
-    DECLARE @tong DECIMAL(12,0);
+    DECLARE @tong DECIMAL(11,2);
     SELECT @tong = ISNULL(SUM(DonGia * SoLuong), 0)
     FROM CHI_TIET_TOPPING
     WHERE MaChiTietHD = @MaChiTietHD;
@@ -50,11 +51,11 @@ END;
 GO
 
 -- A4. Số tiền được giảm. Trả về 0 nếu mã hết hạn hoặc đơn chưa đủ giá trị tối thiểu
-CREATE OR ALTER FUNCTION dbo.fn_TinhGiamGia (@MaKhuyenMai INT, @TongTien DECIMAL(12,0), @ThoiDiem DATETIME)
-RETURNS DECIMAL(12,0)
+CREATE OR ALTER FUNCTION dbo.fn_TinhGiamGia (@MaKhuyenMai INT, @TongTien DECIMAL(11,2), @ThoiDiem DATETIME)
+RETURNS DECIMAL(11,2)
 AS
 BEGIN
-    DECLARE @giam DECIMAL(12,0) = 0;
+    DECLARE @giam DECIMAL(11,2) = 0;
     SELECT @giam = CASE WHEN LoaiGiam = 'PhanTram'
                         THEN ROUND(@TongTien * GiaTriGiam / 100, 0)
                         ELSE GiaTriGiam END
@@ -67,22 +68,20 @@ BEGIN
 END;
 GO
 
--- A5. Sinh mã hóa đơn dạng HDyymmdd-nnnn, số thứ tự tăng dần trong ngày
-CREATE OR ALTER FUNCTION dbo.fn_SinhMaHoaDon (@Ngay DATE)
-RETURNS VARCHAR(25)
+-- A5. Sinh mã hóa đơn dạng HDnnnnnn (đúng 8 ký tự), tăng dần
+CREATE OR ALTER FUNCTION dbo.fn_SinhMaHoaDon ()
+RETURNS CHAR(8)
 AS
 BEGIN
-    DECLARE @tiento VARCHAR(10) = 'HD' + CONVERT(VARCHAR(6), @Ngay, 12) + '-';
     DECLARE @so INT;
-    SELECT @so = ISNULL(MAX(CAST(RIGHT(MaHoaDon, 4) AS INT)), 0) + 1
-    FROM HOA_DON
-    WHERE MaHoaDon LIKE @tiento + '%';
-    RETURN @tiento + RIGHT('0000' + CAST(@so AS VARCHAR(4)), 4);
+    SELECT @so = ISNULL(MAX(CAST(SUBSTRING(MaHoaDon, 3, 6) AS INT)), 0) + 1
+    FROM HOA_DON;
+    RETURN 'HD' + RIGHT('000000' + CAST(@so AS VARCHAR(6)), 6);
 END;
 GO
 
 -- A6. Nguyên liệu cần dùng cho cả hóa đơn (gồm cả topping), dùng để trừ hoặc hoàn kho
-CREATE OR ALTER FUNCTION dbo.fn_NguyenLieuCan (@MaHoaDon VARCHAR(25))
+CREATE OR ALTER FUNCTION dbo.fn_NguyenLieuCan (@MaHoaDon CHAR(8))
 RETURNS TABLE
 AS
 RETURN
@@ -113,7 +112,7 @@ RETURN
     SELECT CAST(h.ThoiGianTao AS DATE) AS Ngay,
            COUNT(*)                    AS SoDon,
            SUM(ly.SoLy)                AS SoLy,
-           SUM(h.TongTienGoc)          AS DoanhThuGoc,
+           SUM(h.ThanhTien + h.TienGiamGia)          AS DoanhThuGoc,
            SUM(h.TienGiamGia)          AS TienGiam,
            SUM(h.ThanhTien)            AS DoanhThuThuan
     FROM HOA_DON h
@@ -171,7 +170,7 @@ CREATE OR ALTER VIEW dbo.vw_DoanhThuNgay
 AS
 SELECT CAST(h.ThoiGianTao AS DATE) AS Ngay,
        COUNT(*)                    AS SoDon,
-       SUM(h.TongTienGoc)          AS DoanhThuGoc,
+       SUM(h.ThanhTien + h.TienGiamGia)          AS DoanhThuGoc,
        SUM(h.TienGiamGia)          AS TienGiam,
        SUM(h.ThanhTien)            AS DoanhThuThuan
 FROM HOA_DON h
@@ -213,17 +212,38 @@ JOIN CA_LAM ca     ON ca.MaCa = pc.MaCa
 LEFT JOIN CHAM_CONG cc ON cc.MaPhanCa = pc.MaPhanCa;
 GO
 
+-- B8. Khách hàng kèm hạng thành viên (hạng tính từ điểm, không lưu trong bảng)
+CREATE OR ALTER VIEW dbo.vw_KhachHang
+AS
+SELECT MaNguoiDung AS MaKhachHang, HoTen, SoDienThoai, DiemTichLuy,
+       dbo.fn_HangThanhVien(DiemTichLuy) AS HangThanhVien
+FROM NGUOI_DUNG
+WHERE VaiTro = 'Customer';
+GO
+
+-- B9. Phiếu nhập kèm tổng tiền (tổng tính từ các dòng chi tiết, không lưu trong bảng)
+CREATE OR ALTER VIEW dbo.vw_PhieuNhap
+AS
+SELECT pn.MaPhieuNhap, pn.NgayNhap, ncc.TenNCC, nd.HoTen AS NhanVienNhap,
+       ISNULL(SUM(ct.SoLuong * ct.DonGiaNhap), 0) AS TongTien
+FROM PHIEU_NHAP pn
+JOIN NHA_CUNG_CAP ncc ON ncc.MaNCC = pn.MaNCC
+JOIN NGUOI_DUNG nd    ON nd.MaNguoiDung = pn.MaNhanVien
+LEFT JOIN CHI_TIET_PHIEU_NHAP ct ON ct.MaPhieuNhap = pn.MaPhieuNhap
+GROUP BY pn.MaPhieuNhap, pn.NgayNhap, ncc.TenNCC, nd.HoTen;
+GO
+
 /* =====================================================================
    C. THỦ TỤC LƯU TRỮ
    ===================================================================== */
 
 -- C1. (nội bộ) Tính lại tổng tiền, tiền giảm và thành tiền của hóa đơn
 CREATE OR ALTER PROCEDURE dbo.sp_CapNhatTongTien
-    @MaHoaDon VARCHAR(25)
+    @MaHoaDon CHAR(8)
 AS
 BEGIN
     SET NOCOUNT ON;
-    DECLARE @tong DECIMAL(12,0), @giam DECIMAL(12,0), @km INT;
+    DECLARE @tong DECIMAL(11,2), @giam DECIMAL(11,2), @km INT;
 
     SELECT @tong = ISNULL(SUM((c.DonGiaLy + dbo.fn_TongTienTopping(c.MaChiTietHD)) * c.SoLuong), 0)
     FROM CHI_TIET_HOA_DON c
@@ -234,7 +254,7 @@ BEGIN
                      ELSE dbo.fn_TinhGiamGia(@km, @tong, GETDATE()) END;
 
     UPDATE HOA_DON
-    SET TongTienGoc = @tong, TienGiamGia = @giam, ThanhTien = @tong - @giam
+    SET TienGiamGia = @giam, ThanhTien = @tong - @giam
     WHERE MaHoaDon = @MaHoaDon;
 END;
 GO
@@ -246,7 +266,7 @@ CREATE OR ALTER PROCEDURE dbo.sp_TaoHoaDon
     @MaBan          INT = NULL,
     @HinhThucPhucVu VARCHAR(10),
     @PhuongThucTT   VARCHAR(10),
-    @MaHoaDon       VARCHAR(25) OUTPUT
+    @MaHoaDon       CHAR(8) OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -273,13 +293,13 @@ BEGIN
         DECLARE @so INT = (SELECT ISNULL(MAX(SoThuTuCho), 0) + 1
                            FROM HOA_DON WHERE CAST(ThoiGianTao AS DATE) = @homnay);
         IF @so > 999 SET @so = 1;
-        SET @MaHoaDon = dbo.fn_SinhMaHoaDon(@homnay);
+        SET @MaHoaDon = dbo.fn_SinhMaHoaDon();
 
         INSERT INTO HOA_DON (MaHoaDon, SoThuTuCho, MaNhanVien, MaKhachHang, MaBan, MaKhuyenMai,
-                             HinhThucPhucVu, TongTienGoc, TienGiamGia, ThanhTien,
+                             HinhThucPhucVu, TienGiamGia, ThanhTien,
                              PhuongThucTT, TrangThaiDon)
         VALUES (@MaHoaDon, @so, @MaNhanVien, @MaKhachHang, @MaBan, NULL,
-                @HinhThucPhucVu, 0, 0, 0, @PhuongThucTT, 'ChoThanhToan');
+                @HinhThucPhucVu, 0, 0, @PhuongThucTT, 'ChoThanhToan');
 
         COMMIT;
     END TRY
@@ -292,12 +312,12 @@ GO
 
 -- C3. Thêm một ly (kèm tối đa 3 topping) vào hóa đơn chưa thanh toán
 CREATE OR ALTER PROCEDURE dbo.sp_ThemMonVaoHoaDon
-    @MaHoaDon  VARCHAR(25),
+    @MaHoaDon  CHAR(8),
     @MaSanPham INT,
     @KichCo    CHAR(1),
     @MucDuong  VARCHAR(20) = '70%',
     @MucDa     VARCHAR(20) = '70%',
-    @SoLuong   INT = 1,
+    @SoLuong   TINYINT = 1,
     @GhiChu    NVARCHAR(255) = NULL,
     @Topping1  INT = NULL,
     @Topping2  INT = NULL,
@@ -313,7 +333,7 @@ BEGIN
                        WHERE MaHoaDon = @MaHoaDon AND TrangThaiDon = 'ChoThanhToan')
             THROW 50010, N'Hóa đơn không tồn tại hoặc đã thanh toán, không thể thêm món.', 1;
 
-        DECLARE @gia DECIMAL(10,0) = dbo.fn_GiaSanPham(@MaSanPham, @KichCo);
+        DECLARE @gia DECIMAL(11,2) = dbo.fn_GiaSanPham(@MaSanPham, @KichCo);
         IF @gia IS NULL
             THROW 50011, N'Món không hợp lệ, đã hết hàng hoặc không có size này.', 1;
 
@@ -356,7 +376,7 @@ GO
 
 -- C4. Áp dụng mã khuyến mãi cho hóa đơn chưa thanh toán
 CREATE OR ALTER PROCEDURE dbo.sp_ApDungKhuyenMai
-    @MaHoaDon VARCHAR(25),
+    @MaHoaDon CHAR(8),
     @MaVoucher VARCHAR(30)
 AS
 BEGIN
@@ -364,8 +384,8 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRAN;
-        DECLARE @tong DECIMAL(12,0);
-        SELECT @tong = TongTienGoc FROM HOA_DON WITH (UPDLOCK)
+        DECLARE @tong DECIMAL(11,2);
+        SELECT @tong = ThanhTien + TienGiamGia FROM HOA_DON WITH (UPDLOCK)
         WHERE MaHoaDon = @MaHoaDon AND TrangThaiDon = 'ChoThanhToan';
         IF @tong IS NULL
             THROW 50020, N'Hóa đơn không tồn tại hoặc đã thanh toán.', 1;
@@ -389,7 +409,7 @@ GO
 
 -- C5. Thanh toán: đổi trạng thái, cộng điểm và trừ nguyên liệu trong cùng một giao dịch
 CREATE OR ALTER PROCEDURE dbo.sp_ThanhToan
-    @MaHoaDon     VARCHAR(25),
+    @MaHoaDon     CHAR(8),
     @PhuongThucTT VARCHAR(10)
 AS
 BEGIN
@@ -397,7 +417,7 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRAN;
-        DECLARE @tt VARCHAR(15), @kh INT, @thanhtien DECIMAL(12,0);
+        DECLARE @tt VARCHAR(15), @kh INT, @thanhtien DECIMAL(11,2);
         SELECT @tt = TrangThaiDon, @kh = MaKhachHang, @thanhtien = ThanhTien
         FROM HOA_DON WITH (UPDLOCK) WHERE MaHoaDon = @MaHoaDon;
 
@@ -428,7 +448,7 @@ BEGIN
             DECLARE @diem INT = (SELECT DiemTichLuy FROM NGUOI_DUNG WHERE MaNguoiDung = @kh)
                               + CAST(FLOOR(@thanhtien / 10000) AS INT);
             UPDATE NGUOI_DUNG
-            SET DiemTichLuy = @diem, HangThanhVien = dbo.fn_HangThanhVien(@diem)
+            SET DiemTichLuy = @diem
             WHERE MaNguoiDung = @kh;
         END
 
@@ -444,7 +464,7 @@ GO
 -- C6. Pha chế cập nhật trạng thái: chỉ đi tiến theo thứ tự
 --     ChoPhaChe -> DangPhaChe -> DaPhaXong -> DaGiaoKhach
 CREATE OR ALTER PROCEDURE dbo.sp_CapNhatTrangThaiDon
-    @MaHoaDon VARCHAR(25),
+    @MaHoaDon CHAR(8),
     @TrangThaiMoi VARCHAR(15)
 AS
 BEGIN
@@ -462,7 +482,7 @@ GO
 
 -- C7. Hủy đơn: đơn đang pha phải do Quản lý hoặc Admin duyệt. Có ghi nhật ký, hoàn kho và trừ điểm
 CREATE OR ALTER PROCEDURE dbo.sp_HuyDon
-    @MaHoaDon        VARCHAR(25),
+    @MaHoaDon        CHAR(8),
     @MaNguoiThucHien INT,
     @LyDo            NVARCHAR(255)
 AS
@@ -474,7 +494,7 @@ BEGIN
         IF LEN(LTRIM(RTRIM(ISNULL(@LyDo, N'')))) = 0
             THROW 50050, N'Phải nhập lý do hủy đơn.', 1;
 
-        DECLARE @tt VARCHAR(15), @kh INT, @thanhtien DECIMAL(12,0);
+        DECLARE @tt VARCHAR(15), @kh INT, @thanhtien DECIMAL(11,2);
         SELECT @tt = TrangThaiDon, @kh = MaKhachHang, @thanhtien = ThanhTien
         FROM HOA_DON WITH (UPDLOCK) WHERE MaHoaDon = @MaHoaDon;
         IF @tt IS NULL
@@ -502,7 +522,7 @@ BEGIN
                                   - CAST(FLOOR(@thanhtien / 10000) AS INT);
                 IF @diem < 0 SET @diem = 0;
                 UPDATE NGUOI_DUNG
-                SET DiemTichLuy = @diem, HangThanhVien = dbo.fn_HangThanhVien(@diem)
+                SET DiemTichLuy = @diem
                 WHERE MaNguoiDung = @kh;
             END
         END
@@ -542,8 +562,8 @@ BEGIN
         SELECT @MaPhieuNhap = ISNULL(MAX(MaPhieuNhap), 0) + 1
         FROM PHIEU_NHAP WITH (UPDLOCK, HOLDLOCK);
 
-        INSERT INTO PHIEU_NHAP (MaPhieuNhap, MaNCC, MaNhanVien, TongTien)
-        VALUES (@MaPhieuNhap, @MaNCC, @MaNhanVien, 0);
+        INSERT INTO PHIEU_NHAP (MaPhieuNhap, MaNCC, MaNhanVien)
+        VALUES (@MaPhieuNhap, @MaNCC, @MaNhanVien);
         COMMIT;
     END TRY
     BEGIN CATCH
@@ -558,7 +578,7 @@ CREATE OR ALTER PROCEDURE dbo.sp_ThemChiTietPhieuNhap
     @MaPhieuNhap  INT,
     @MaNguyenLieu INT,
     @SoLuong      DECIMAL(12,2),
-    @DonGiaNhap   DECIMAL(12,0),
+    @DonGiaNhap   DECIMAL(11,2),
     @HanSuDung    DATE = NULL
 AS
 BEGIN
@@ -578,11 +598,6 @@ BEGIN
         VALUES (@MaPhieuNhap, @MaNguyenLieu, @SoLuong, @DonGiaNhap, @HanSuDung);
 
         UPDATE NGUYEN_LIEU SET SoLuongTon = SoLuongTon + @SoLuong WHERE MaNguyenLieu = @MaNguyenLieu;
-
-        UPDATE PHIEU_NHAP
-        SET TongTien = (SELECT SUM(SoLuong * DonGiaNhap) FROM CHI_TIET_PHIEU_NHAP
-                        WHERE MaPhieuNhap = @MaPhieuNhap)
-        WHERE MaPhieuNhap = @MaPhieuNhap;
         COMMIT;
     END TRY
     BEGIN CATCH

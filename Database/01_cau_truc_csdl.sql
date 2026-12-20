@@ -1,13 +1,24 @@
-/*Part 1 cấu trúc csdl */
+/* =====================================================================
+   TH Coffee and Tea - Hệ thống quản lý quán
+   Phần 1: Cấu trúc CSDL (SQL Server / T-SQL), 19 bảng
+   ===================================================================== */
 
-
-IF DB_ID(N'THCoffeeTea') IS NULL
-    CREATE DATABASE THCoffeeTea;
+USE master;
+GO
+IF DB_ID(N'THCoffeeTea') IS NOT NULL
+BEGIN
+    ALTER DATABASE THCoffeeTea SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE THCoffeeTea;
+END
+GO
+CREATE DATABASE THCoffeeTea;
 GO
 USE THCoffeeTea;
 GO
 
-
+/* ---------------------------------------------------------------------
+   1. Nhóm danh mục gốc (không phụ thuộc bảng nào)
+   --------------------------------------------------------------------- */
 
 CREATE TABLE NGUOI_DUNG (
     MaNguoiDung    INT           NOT NULL,
@@ -16,13 +27,11 @@ CREATE TABLE NGUOI_DUNG (
     MatKhauHash    VARCHAR(255)  NULL,          -- NULL với khách tích điểm nhanh
     VaiTro         VARCHAR(15)   NOT NULL,
     DiemTichLuy    INT           NOT NULL CONSTRAINT DF_ND_Diem DEFAULT 0,
-    HangThanhVien  NVARCHAR(20)  NOT NULL CONSTRAINT DF_ND_Hang DEFAULT N'Bạc',
     TrangThai      BIT           NOT NULL CONSTRAINT DF_ND_TrangThai DEFAULT 1,
     CONSTRAINT PK_NGUOI_DUNG PRIMARY KEY (MaNguoiDung),
     CONSTRAINT UQ_ND_SDT UNIQUE (SoDienThoai),
     CONSTRAINT CK_ND_VaiTro CHECK (VaiTro IN
         ('Admin','Manager','Waiter','Cashier','Barista','Storekeeper','Customer')),
-    CONSTRAINT CK_ND_Hang CHECK (HangThanhVien IN (N'Bạc', N'Vàng', N'Kim Cương')),
     CONSTRAINT CK_ND_Diem CHECK (DiemTichLuy >= 0)
 );
 
@@ -51,8 +60,8 @@ CREATE TABLE KHUYEN_MAI (
     MaVoucher       VARCHAR(30)   NOT NULL,
     TenChuongTrinh  NVARCHAR(150) NOT NULL,
     LoaiGiam        VARCHAR(15)   NOT NULL,     -- PhanTram hoặc SoTienCoDinh
-    GiaTriGiam      DECIMAL(10,0) NOT NULL,
-    DonToiThieu     DECIMAL(10,0) NOT NULL CONSTRAINT DF_KM_DonToiThieu DEFAULT 0,
+    GiaTriGiam      DECIMAL(11,2) NOT NULL,
+    DonToiThieu     DECIMAL(11,2) NOT NULL CONSTRAINT DF_KM_DonToiThieu DEFAULT 0,
     NgayBatDau      DATETIME      NOT NULL,
     NgayKetThuc     DATETIME      NOT NULL,
     CONSTRAINT PK_KHUYEN_MAI PRIMARY KEY (MaKhuyenMai),
@@ -99,8 +108,8 @@ CREATE TABLE SAN_PHAM (
     MaSanPham     INT           NOT NULL,
     MaDanhMuc     INT           NOT NULL,
     TenSanPham    NVARCHAR(150) NOT NULL,
-    GiaSizeM      DECIMAL(10,0) NOT NULL,       
-    GiaSizeL      DECIMAL(10,0) NULL,           
+    GiaSizeM      DECIMAL(11,2) NOT NULL,       -- topping dùng chung cột này
+    GiaSizeL      DECIMAL(11,2) NULL,           -- NULL nếu là topping
     HinhAnh       VARCHAR(255)  NULL,
     TrangThaiBan  VARCHAR(20)   NOT NULL CONSTRAINT DF_SP_TrangThai DEFAULT 'ConHang',
     CONSTRAINT PK_SAN_PHAM PRIMARY KEY (MaSanPham),
@@ -127,16 +136,15 @@ GO
    --------------------------------------------------------------------- */
 
 CREATE TABLE HOA_DON (
-    MaHoaDon        VARCHAR(25)   NOT NULL,     -- ví dụ HD261123-0048
+    MaHoaDon        CHAR(8)   NOT NULL,     -- ví dụ HD000001
     SoThuTuCho      INT           NOT NULL,
     MaNhanVien      INT           NULL,         -- NULL nếu khách tự đặt qua QR
     MaKhachHang     INT           NULL,         -- NULL nếu khách vãng lai
     MaBan           INT           NULL,         -- NULL nếu mang về
     MaKhuyenMai     INT           NULL,
     HinhThucPhucVu  VARCHAR(10)   NOT NULL,
-    TongTienGoc     DECIMAL(12,0) NOT NULL,
-    TienGiamGia     DECIMAL(12,0) NOT NULL CONSTRAINT DF_HD_Giam DEFAULT 0,
-    ThanhTien       DECIMAL(12,0) NOT NULL,
+    TienGiamGia     DECIMAL(11,2) NOT NULL CONSTRAINT DF_HD_Giam DEFAULT 0,
+    ThanhTien       DECIMAL(11,2) NOT NULL,
     PhuongThucTT    VARCHAR(10)   NOT NULL,
     TrangThaiDon    VARCHAR(15)   NOT NULL,
     ThoiGianTao     DATETIME      NOT NULL CONSTRAINT DF_HD_ThoiGian DEFAULT GETDATE(),
@@ -150,19 +158,18 @@ CREATE TABLE HOA_DON (
     CONSTRAINT CK_HD_PTTT CHECK (PhuongThucTT IN ('TienMat','VietQR','MoMo','VNPay','The')),
     CONSTRAINT CK_HD_TrangThai CHECK (TrangThaiDon IN
         ('ChoThanhToan','ChoPhaChe','DangPhaChe','DaPhaXong','DaGiaoKhach','DaHuy')),
-    CONSTRAINT CK_HD_Tien CHECK (TongTienGoc >= 0 AND TienGiamGia >= 0
-        AND TienGiamGia <= TongTienGoc AND ThanhTien = TongTienGoc - TienGiamGia)
+    CONSTRAINT CK_HD_Tien CHECK (TienGiamGia >= 0 AND ThanhTien >= 0)
 );
 
 CREATE TABLE CHI_TIET_HOA_DON (
     MaChiTietHD   INT           NOT NULL,
-    MaHoaDon      VARCHAR(25)   NOT NULL,
+    MaHoaDon      CHAR(8)   NOT NULL,
     MaSanPham     INT           NOT NULL,
     KichCo        CHAR(1)       NOT NULL,
     MucDuong      VARCHAR(20)   NOT NULL CONSTRAINT DF_CTHD_Duong DEFAULT '70%',
     MucDa         VARCHAR(20)   NOT NULL CONSTRAINT DF_CTHD_Da DEFAULT '70%',
-    SoLuong       INT           NOT NULL,
-    DonGiaLy      DECIMAL(10,0) NOT NULL,       -- giá 1 ly lúc bán, chưa gồm topping
+    SoLuong       TINYINT       NOT NULL,
+    DonGiaLy      DECIMAL(11,2) NOT NULL,       -- giá 1 ly lúc bán, chưa gồm topping
     GhiChuPhaChe  NVARCHAR(255) NULL,
     CONSTRAINT PK_CHI_TIET_HOA_DON PRIMARY KEY (MaChiTietHD),
     CONSTRAINT FK_CTHD_HoaDon FOREIGN KEY (MaHoaDon) REFERENCES HOA_DON(MaHoaDon),
@@ -177,8 +184,8 @@ CREATE TABLE CHI_TIET_HOA_DON (
 CREATE TABLE CHI_TIET_TOPPING (
     MaChiTietHD  INT           NOT NULL,
     MaTopping    INT           NOT NULL,        -- trỏ tới SAN_PHAM thuộc danh mục Topping
-    SoLuong      INT           NOT NULL CONSTRAINT DF_CTT_SL DEFAULT 1,
-    DonGia       DECIMAL(10,0) NOT NULL,
+    SoLuong      TINYINT       NOT NULL CONSTRAINT DF_CTT_SL DEFAULT 1,
+    DonGia       DECIMAL(11,2) NOT NULL,
     CONSTRAINT PK_CHI_TIET_TOPPING PRIMARY KEY (MaChiTietHD, MaTopping),
     CONSTRAINT FK_CTT_ChiTiet FOREIGN KEY (MaChiTietHD) REFERENCES CHI_TIET_HOA_DON(MaChiTietHD),
     CONSTRAINT FK_CTT_Topping FOREIGN KEY (MaTopping) REFERENCES SAN_PHAM(MaSanPham),
@@ -196,18 +203,16 @@ CREATE TABLE PHIEU_NHAP (
     MaNCC        INT           NOT NULL,
     MaNhanVien   INT           NOT NULL,
     NgayNhap     DATETIME      NOT NULL CONSTRAINT DF_PN_Ngay DEFAULT GETDATE(),
-    TongTien     DECIMAL(14,0) NOT NULL CONSTRAINT DF_PN_Tong DEFAULT 0,
     CONSTRAINT PK_PHIEU_NHAP PRIMARY KEY (MaPhieuNhap),
     CONSTRAINT FK_PN_NCC FOREIGN KEY (MaNCC) REFERENCES NHA_CUNG_CAP(MaNCC),
-    CONSTRAINT FK_PN_NhanVien FOREIGN KEY (MaNhanVien) REFERENCES NGUOI_DUNG(MaNguoiDung),
-    CONSTRAINT CK_PN_Tong CHECK (TongTien >= 0)
+    CONSTRAINT FK_PN_NhanVien FOREIGN KEY (MaNhanVien) REFERENCES NGUOI_DUNG(MaNguoiDung)
 );
 
 CREATE TABLE CHI_TIET_PHIEU_NHAP (
     MaPhieuNhap   INT           NOT NULL,
     MaNguyenLieu  INT           NOT NULL,
     SoLuong       DECIMAL(12,2) NOT NULL,
-    DonGiaNhap    DECIMAL(12,0) NOT NULL,
+    DonGiaNhap    DECIMAL(11,2) NOT NULL,
     HanSuDung     DATE          NULL,
     CONSTRAINT PK_CT_PHIEU_NHAP PRIMARY KEY (MaPhieuNhap, MaNguyenLieu),
     CONSTRAINT FK_CTPN_Phieu FOREIGN KEY (MaPhieuNhap) REFERENCES PHIEU_NHAP(MaPhieuNhap),
@@ -265,7 +270,7 @@ GO
 
 CREATE TABLE NHAT_KY_HUY_DON (
     MaNhatKy         INT           NOT NULL,
-    MaHoaDon         VARCHAR(25)   NOT NULL,
+    MaHoaDon         CHAR(8)   NOT NULL,
     MaNguoiThucHien  INT           NOT NULL,
     TrangThaiTruoc   VARCHAR(15)   NOT NULL,    -- trạng thái đơn ngay trước khi hủy
     LyDo             NVARCHAR(255) NOT NULL,

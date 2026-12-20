@@ -1,20 +1,23 @@
-/*
+/* =====================================================================
    TH Coffee and Tea - Phần 2: Dữ liệu mẫu
-*/  
+   Chạy sau 01_cau_truc_csdl.sql. Chạy lại nhiều lần sẽ lỗi trùng khóa,
+   muốn nạp lại thì xóa CSDL rồi chạy từ file 01.
+   ===================================================================== */
 USE THCoffeeTea;
 GO
 
 /* ---------- Người dùng: 6 nhân viên và 3 khách thành viên ---------- */
-INSERT INTO NGUOI_DUNG (MaNguoiDung, HoTen, SoDienThoai, MatKhauHash, VaiTro, DiemTichLuy, HangThanhVien, TrangThai) VALUES
-(1, N'Lê Quang Hải',     '0901000001', '$2a$10$mau-admin',   'Admin',       0,   N'Bạc',       1),
-(2, N'Nguyễn Thị Mai',   '0901000002', '$2a$10$mau-manager', 'Manager',     0,   N'Bạc',       1),
-(3, N'Trần Văn Nam',     '0901000003', '$2a$10$mau-waiter',  'Waiter',      0,   N'Bạc',       1),
-(4, N'Phạm Thị Lan',     '0901000004', '$2a$10$mau-cashier', 'Cashier',     0,   N'Bạc',       1),
-(5, N'Đỗ Minh Tuấn',     '0901000005', '$2a$10$mau-barista', 'Barista',     0,   N'Bạc',       1),
-(6, N'Vũ Thị Hoa',       '0901000006', '$2a$10$mau-kho',     'Storekeeper', 0,   N'Bạc',       1),
-(7, N'Nguyễn Minh Anh',  '0912000007', '$2a$10$mau-khach',   'Customer',    260, N'Vàng',      1),
-(8, N'Lê Hoàng Long',    '0912000008', NULL,                 'Customer',    30,  N'Bạc',       1),
-(9, N'Bùi Thu Trang',    '0912000009', '$2a$10$mau-khach',   'Customer',    560, N'Kim Cương', 1);
+-- MatKhauHash chỉ là chuỗi giả cho dữ liệu mẫu, không phải hash thật
+INSERT INTO NGUOI_DUNG (MaNguoiDung, HoTen, SoDienThoai, MatKhauHash, VaiTro, DiemTichLuy, TrangThai) VALUES
+(1, N'Lê Quang Hải',     '0901000001', '$2a$10$mau-admin',   'Admin',       0, 1),
+(2, N'Nguyễn Thị Mai',   '0901000002', '$2a$10$mau-manager', 'Manager',     0, 1),
+(3, N'Trần Văn Nam',     '0901000003', '$2a$10$mau-waiter',  'Waiter',      0, 1),
+(4, N'Phạm Thị Lan',     '0901000004', '$2a$10$mau-cashier', 'Cashier',     0, 1),
+(5, N'Đỗ Minh Tuấn',     '0901000005', '$2a$10$mau-barista', 'Barista',     0, 1),
+(6, N'Vũ Thị Hoa',       '0901000006', '$2a$10$mau-kho',     'Storekeeper', 0, 1),
+(7, N'Nguyễn Minh Anh',  '0912000007', '$2a$10$mau-khach',   'Customer',    260, 1),
+(8, N'Lê Hoàng Long',    '0912000008', NULL,                 'Customer',    30, 1),
+(9, N'Bùi Thu Trang',    '0912000009', '$2a$10$mau-khach',   'Customer',    560, 1);
 
 /* ---------- Bàn ---------- */
 INSERT INTO BAN_PHUC_VU (MaBan, TenBan, KhuVuc, MaQRCode, TrangThai) VALUES
@@ -87,9 +90,9 @@ INSERT INTO CONG_THUC (MaSanPham, MaNguyenLieu, KichCo, DinhLuong) VALUES
 (7, 6, 'M', 50), (8, 7, 'M', 50), (9, 8, 'M', 40), (10, 9, 'M', 45);
 
 /* ---------- Phiếu nhập và phiếu xuất ---------- */
-INSERT INTO PHIEU_NHAP (MaPhieuNhap, MaNCC, MaNhanVien, NgayNhap, TongTien) VALUES
-(1, 1, 6, '20261205 08:30:00', 890000),    -- 200.000 + 450.000 + 240.000
-(2, 2, 6, '20261208 09:00:00', 1300000);   -- 800.000 + 500.000
+INSERT INTO PHIEU_NHAP (MaPhieuNhap, MaNCC, MaNhanVien, NgayNhap) VALUES
+(1, 1, 6, '20261205 08:30:00'),    -- tổng 890.000 = 200.000 + 450.000 + 240.000 (xem vw_PhieuNhap)
+(2, 2, 6, '20261208 09:00:00');   -- tổng 1.300.000 = 800.000 + 500.000
 
 INSERT INTO CHI_TIET_PHIEU_NHAP (MaPhieuNhap, MaNguyenLieu, SoLuong, DonGiaNhap, HanSuDung) VALUES
 (1, 1, 5000, 40, '20270601'),
@@ -123,26 +126,26 @@ INSERT INTO CHAM_CONG (MaChamCong, MaPhanCa, GioVao, GioRa) VALUES
 
 /* ---------- Hóa đơn ----------
    Quy ước tính tiền: mỗi dòng = (DonGiaLy + tiền topping) x SoLuong
-   ThanhTien = TongTienGoc - TienGiamGia */
+   ThanhTien = tổng tiền các dòng - TienGiamGia */
 INSERT INTO HOA_DON (MaHoaDon, SoThuTuCho, MaNhanVien, MaKhachHang, MaBan, MaKhuyenMai, HinhThucPhucVu,
-                     TongTienGoc, TienGiamGia, ThanhTien, PhuongThucTT, TrangThaiDon, ThoiGianTao) VALUES
-('HD261209-0001', 1, 4,    7,    1,    1,    'TaiQuan', 117000, 23400,  93600, 'VietQR',  'DaGiaoKhach', '20261209 14:15:00'),
-('HD261209-0002', 2, NULL, 8,    2,    NULL, 'TaiQuan', 114000, 0,     114000, 'MoMo',    'DaGiaoKhach', '20261209 19:40:00'),
-('HD261210-0001', 1, 4,    NULL, NULL, 2,    'MangVe',   85000, 15000,  70000, 'TienMat', 'DaGiaoKhach', '20261210 10:30:00'),
-('HD261211-0001', 1, 4,    9,    3,    NULL, 'TaiQuan',  97000, 0,      97000, 'VietQR',  'DangPhaChe',  '20261211 09:05:00'),
-('HD261211-0002', 2, 4,    NULL, 4,    NULL, 'TaiQuan',  42000, 0,      42000, 'TienMat', 'ChoPhaChe',   '20261211 09:10:00'),
-('HD261211-0003', 3, 4,    NULL, 5,    NULL, 'TaiQuan',  40000, 0,      40000, 'TienMat', 'DaHuy',       '20261211 09:12:00');
+                     TienGiamGia, ThanhTien, PhuongThucTT, TrangThaiDon, ThoiGianTao) VALUES
+('HD000001', 1, 4,    7,    1,    1,    'TaiQuan', 23400, 93600, 'VietQR',  'DaGiaoKhach', '20261209 14:15:00'),
+('HD000002', 2, NULL, 8,    2,    NULL, 'TaiQuan', 0, 114000, 'MoMo',    'DaGiaoKhach', '20261209 19:40:00'),
+('HD000003', 1, 4,    NULL, NULL, 2,    'MangVe', 15000, 70000, 'TienMat', 'DaGiaoKhach', '20261210 10:30:00'),
+('HD000004', 1, 4,    9,    3,    NULL, 'TaiQuan', 0, 97000, 'VietQR',  'DangPhaChe',  '20261211 09:05:00'),
+('HD000005', 2, 4,    NULL, 4,    NULL, 'TaiQuan', 0, 42000, 'TienMat', 'ChoPhaChe',   '20261211 09:10:00'),
+('HD000006', 3, 4,    NULL, 5,    NULL, 'TaiQuan', 0, 40000, 'TienMat', 'DaHuy',       '20261211 09:12:00');
 
 INSERT INTO CHI_TIET_HOA_DON (MaChiTietHD, MaHoaDon, MaSanPham, KichCo, MucDuong, MucDa, SoLuong, DonGiaLy, GhiChuPhaChe) VALUES
-(1, 'HD261209-0001', 1, 'L', '50%',  '50%',     1, 49000, N'Ít kem, khuấy đều'),
-(2, 'HD261209-0001', 3, 'M', '70%',  '70%',     1, 40000, NULL),
-(3, 'HD261209-0002', 2, 'L', '30%',  'ItDa',    2, 49000, NULL),
-(4, 'HD261210-0001', 5, 'M', '70%',  '70%',     1, 45000, NULL),
-(5, 'HD261210-0001', 4, 'M', '50%',  '50%',     1, 40000, NULL),
-(6, 'HD261211-0001', 1, 'M', '70%',  '70%',     1, 42000, NULL),
-(7, 'HD261211-0001', 3, 'L', '100%', '100%',    1, 47000, N'Nhiều đá'),
-(8, 'HD261211-0002', 2, 'M', '70%',  '70%',     1, 42000, NULL),
-(9, 'HD261211-0003', 4, 'M', '70%',  '70%',     1, 40000, NULL);
+(1, 'HD000001', 1, 'L', '50%',  '50%',     1, 49000, N'Ít kem, khuấy đều'),
+(2, 'HD000001', 3, 'M', '70%',  '70%',     1, 40000, NULL),
+(3, 'HD000002', 2, 'L', '30%',  'ItDa',    2, 49000, NULL),
+(4, 'HD000003', 5, 'M', '70%',  '70%',     1, 45000, NULL),
+(5, 'HD000003', 4, 'M', '50%',  '50%',     1, 40000, NULL),
+(6, 'HD000004', 1, 'M', '70%',  '70%',     1, 42000, NULL),
+(7, 'HD000004', 3, 'L', '100%', '100%',    1, 47000, N'Nhiều đá'),
+(8, 'HD000005', 2, 'M', '70%',  '70%',     1, 42000, NULL),
+(9, 'HD000006', 4, 'M', '70%',  '70%',     1, 40000, NULL);
 
 INSERT INTO CHI_TIET_TOPPING (MaChiTietHD, MaTopping, SoLuong, DonGia) VALUES
 (1, 7,  1, 8000),     -- trân châu đen
@@ -152,5 +155,5 @@ INSERT INTO CHI_TIET_TOPPING (MaChiTietHD, MaTopping, SoLuong, DonGia) VALUES
 (6, 7,  1, 8000);
 
 INSERT INTO NHAT_KY_HUY_DON (MaNhatKy, MaHoaDon, MaNguoiThucHien, TrangThaiTruoc, LyDo, ThoiGian) VALUES
-(1, 'HD261211-0003', 4, 'ChoThanhToan', N'Khách đổi ý, không gọi nữa', '20261211 09:14:00');
+(1, 'HD000006', 4, 'ChoThanhToan', N'Khách đổi ý, không gọi nữa', '20261211 09:14:00');
 GO

@@ -1,0 +1,92 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "B:\\QuanLyquanTraSuaTHCoffe\\Database\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{060ED923-09F7-DFD5-69DA-51B3F55CC16F}|NhomDilamcontyTraSua.ssmssqlproj|B:\\QuanLyquanTraSuaTHCoffe\\Database\\04_chay_thu.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{060ED923-09F7-DFD5-69DA-51B3F55CC16F}|NhomDilamcontyTraSua.ssmssqlproj|solutionrelative:04_chay_thu.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{060ED923-09F7-DFD5-69DA-51B3F55CC16F}|NhomDilamcontyTraSua.ssmssqlproj|B:\\QuanLyquanTraSuaTHCoffe\\Database\\03_view_ham_thu_tuc.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{060ED923-09F7-DFD5-69DA-51B3F55CC16F}|NhomDilamcontyTraSua.ssmssqlproj|solutionrelative:03_view_ham_thu_tuc.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{060ED923-09F7-DFD5-69DA-51B3F55CC16F}|NhomDilamcontyTraSua.ssmssqlproj|B:\\QuanLyquanTraSuaTHCoffe\\Database\\02_du_lieu_mau.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{060ED923-09F7-DFD5-69DA-51B3F55CC16F}|NhomDilamcontyTraSua.ssmssqlproj|solutionrelative:02_du_lieu_mau.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{060ED923-09F7-DFD5-69DA-51B3F55CC16F}|NhomDilamcontyTraSua.ssmssqlproj|B:\\QuanLyquanTraSuaTHCoffe\\Database\\01_cau_truc_csdl.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{060ED923-09F7-DFD5-69DA-51B3F55CC16F}|NhomDilamcontyTraSua.ssmssqlproj|solutionrelative:01_cau_truc_csdl.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3eb44d79-dda1-4580-b810-0808975173e4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "04_chay_thu.sql - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (97))",
+              "DocumentMoniker": "B:\\QuanLyquanTraSuaTHCoffe\\Database\\04_chay_thu.sql",
+              "RelativeDocumentMoniker": "04_chay_thu.sql",
+              "ToolTip": "04_chay_thu.sql - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (97))",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T09:13:40.557Z",
+              "EditorCaption": " - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (97))",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "03_view_ham_thu_tuc.sql - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (94))",
+              "DocumentMoniker": "B:\\QuanLyquanTraSuaTHCoffe\\Database\\03_view_ham_thu_tuc.sql",
+              "RelativeDocumentMoniker": "03_view_ham_thu_tuc.sql",
+              "ToolTip": "03_view_ham_thu_tuc.sql - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (94))",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T09:13:39.476Z",
+              "EditorCaption": " - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (94))",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "02_du_lieu_mau.sql - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (74))",
+              "DocumentMoniker": "B:\\QuanLyquanTraSuaTHCoffe\\Database\\02_du_lieu_mau.sql",
+              "RelativeDocumentMoniker": "02_du_lieu_mau.sql",
+              "ToolTip": "02_du_lieu_mau.sql - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (74))",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T09:13:38.339Z",
+              "EditorCaption": " - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (74))",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "01_cau_truc_csdl.sql - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (75))",
+              "DocumentMoniker": "B:\\QuanLyquanTraSuaTHCoffe\\Database\\01_cau_truc_csdl.sql",
+              "RelativeDocumentMoniker": "01_cau_truc_csdl.sql",
+              "ToolTip": "01_cau_truc_csdl.sql - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (75))",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T09:13:20.345Z",
+              "EditorCaption": " - (localdb)\\MSSQLLocalDB.master (LAPTOP-9AFS8RM3\\admin (75))",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c5d6e9c3-367c-4403-a5f7-f6954f49d59b}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
