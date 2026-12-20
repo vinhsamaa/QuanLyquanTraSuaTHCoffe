@@ -22,9 +22,9 @@ GO
 
 CREATE TABLE NGUOI_DUNG (
     MaNguoiDung    INT           NOT NULL,
-    HoTen          NVARCHAR(100) NOT NULL,
+    HoTen          NVARCHAR(60) NOT NULL,
     SoDienThoai    VARCHAR(15)   NOT NULL,
-    MatKhauHash    VARCHAR(255)  NULL,          -- NULL với khách tích điểm nhanh
+    MatKhauHash    VARCHAR(150)  NULL,          -- NULL với khách tích điểm nhanh
     VaiTro         VARCHAR(15)   NOT NULL,
     DiemTichLuy    INT           NOT NULL CONSTRAINT DF_ND_Diem DEFAULT 0,
     TrangThai      BIT           NOT NULL CONSTRAINT DF_ND_TrangThai DEFAULT 1,
@@ -142,11 +142,11 @@ CREATE TABLE HOA_DON (
     MaKhachHang     INT           NULL,         -- NULL nếu khách vãng lai
     MaBan           INT           NULL,         -- NULL nếu mang về
     MaKhuyenMai     INT           NULL,
-    HinhThucPhucVu  VARCHAR(10)   NOT NULL,
+    HinhThucPhucVu  NVARCHAR(10)   NOT NULL,
     TienGiamGia     DECIMAL(11,2) NOT NULL CONSTRAINT DF_HD_Giam DEFAULT 0,
     ThanhTien       DECIMAL(11,2) NOT NULL,
-    PhuongThucTT    VARCHAR(10)   NOT NULL,
-    TrangThaiDon    VARCHAR(15)   NOT NULL,
+    PhuongThucTT    NVARCHAR(10)   NOT NULL,
+    TrangThaiDon    NVARCHAR(15)   NOT NULL,
     ThoiGianTao     DATETIME      NOT NULL CONSTRAINT DF_HD_ThoiGian DEFAULT GETDATE(),
     CONSTRAINT PK_HOA_DON PRIMARY KEY (MaHoaDon),
     CONSTRAINT FK_HD_NhanVien FOREIGN KEY (MaNhanVien)  REFERENCES NGUOI_DUNG(MaNguoiDung),
