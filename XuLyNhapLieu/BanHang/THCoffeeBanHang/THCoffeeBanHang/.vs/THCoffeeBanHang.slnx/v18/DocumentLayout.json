@@ -1,0 +1,99 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|B:\\THCoffeeBanHang\\THCoffeeBanHang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|solutionrelative:frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|b:\\thcoffeebanhang\\thcoffeebanhang\\frmbanhang.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|solutionrelative:frmbanhang.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|b:\\thcoffeebanhang\\thcoffeebanhang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|solutionrelative:frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 341,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{25f7e850-ffa1-11d0-b63f-00a0c922e851}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmBanHang.cs",
+              "DocumentMoniker": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs",
+              "RelativeDocumentMoniker": "FrmBanHang.cs",
+              "ToolTip": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs*",
+              "RelativeToolTip": "FrmBanHang.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwA4AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T09:32:31.839Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmBanHang.Designer.cs",
+              "DocumentMoniker": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.Designer.cs",
+              "RelativeDocumentMoniker": "FrmBanHang.Designer.cs",
+              "ToolTip": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.Designer.cs*",
+              "RelativeToolTip": "FrmBanHang.Designer.cs*",
+              "ViewState": "AgIAAE8CAAAAAAAAAAAiwGACAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T09:32:01.391Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmBanHang.cs [Design]",
+              "DocumentMoniker": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs",
+              "RelativeDocumentMoniker": "FrmBanHang.cs",
+              "ToolTip": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs [Design]*",
+              "RelativeToolTip": "FrmBanHang.cs [Design]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T09:31:58.431Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 39,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
