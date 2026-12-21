@@ -5,7 +5,7 @@ namespace THCoffeeApp;
 
 static class Db
 {
-    // Sửa Server cho khớp máy của bạn, ví dụ: .\SQLEXPRESS hoặc (localdb)\MSSQLLocalDB
+  
     public static readonly string ConnStr =
         Environment.GetEnvironmentVariable("THCOFFEE_CONN")
         ?? @"Server=(localdb)\MSSQLLocalDB;Database=THCoffeeTea;Integrated Security=true;TrustServerCertificate=true;";
