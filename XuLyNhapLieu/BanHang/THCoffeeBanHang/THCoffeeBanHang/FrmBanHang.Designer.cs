@@ -258,14 +258,16 @@ partial class FrmBanHang
         cboDanhMuc.Name = "cboDanhMuc";
         cboDanhMuc.Size = new Size(685, 31);
         cboDanhMuc.TabIndex = 0;
+        cboDanhMuc.SelectedIndexChanged += cboDanhMuc_SelectedIndexChanged;
         // 
         // dgvDoUong
         // 
+        dgvDoUong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvDoUong.ColumnHeadersHeight = 29;
         dgvDoUong.Location = new Point(9, 46);
         dgvDoUong.Name = "dgvDoUong";
         dgvDoUong.RowHeadersWidth = 51;
-        dgvDoUong.Size = new Size(682, 371);
+        dgvDoUong.Size = new Size(685, 159);
         dgvDoUong.TabIndex = 1;
         // 
         // nhomTuyChon
@@ -446,6 +448,7 @@ partial class FrmBanHang
         // 
         // dgvGioHang
         // 
+        dgvGioHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvGioHang.ColumnHeadersHeight = 29;
         dgvGioHang.Location = new Point(9, 44);
         dgvGioHang.Name = "dgvGioHang";

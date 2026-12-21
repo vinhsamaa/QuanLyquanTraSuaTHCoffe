@@ -1,18 +1,18 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\",
+  "WorkspaceRootPath": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|B:\\THCoffeeBanHang\\THCoffeeBanHang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|solutionrelative:frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|b:\\thcoffeebanhang\\thcoffeebanhang\\frmbanhang.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|solutionrelative:frmbanhang.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|b:\\quanlyquantrasuathcoffe\\xulynhaplieu\\banhang\\thcoffeebanhang\\thcoffeebanhang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|solutionrelative:frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|b:\\thcoffeebanhang\\thcoffeebanhang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|solutionrelative:frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|b:\\quanlyquantrasuathcoffe\\xulynhaplieu\\banhang\\thcoffeebanhang\\thcoffeebanhang\\frmbanhang.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E8838DD8-96F6-A776-42E1-4761F1F0966C}|THCoffeeBanHang.csproj|solutionrelative:frmbanhang.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,13 +42,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "FrmBanHang.cs",
-              "DocumentMoniker": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs",
+              "DocumentMoniker": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs",
               "RelativeDocumentMoniker": "FrmBanHang.cs",
-              "ToolTip": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs*",
-              "RelativeToolTip": "FrmBanHang.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwA4AAAAVAAAAAAAAAA==",
+              "ToolTip": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs",
+              "RelativeToolTip": "FrmBanHang.cs",
+              "ViewState": "AgIAAIsBAAAAAAAAAAAuwJQBAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-21T09:32:31.839Z",
               "EditorCaption": "",
@@ -56,13 +56,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "FrmBanHang.Designer.cs",
-              "DocumentMoniker": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.Designer.cs",
+              "DocumentMoniker": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.Designer.cs",
               "RelativeDocumentMoniker": "FrmBanHang.Designer.cs",
-              "ToolTip": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.Designer.cs*",
-              "RelativeToolTip": "FrmBanHang.Designer.cs*",
-              "ViewState": "AgIAAE8CAAAAAAAAAAAiwGACAAAAAAAAAAAAAA==",
+              "ToolTip": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.Designer.cs",
+              "RelativeToolTip": "FrmBanHang.Designer.cs",
+              "ViewState": "AgIAALQBAAAAAAAAAAAAAMIBAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-21T09:32:01.391Z",
               "EditorCaption": "",
@@ -72,10 +72,10 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "FrmBanHang.cs [Design]",
-              "DocumentMoniker": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs",
+              "DocumentMoniker": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs",
               "RelativeDocumentMoniker": "FrmBanHang.cs",
-              "ToolTip": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs [Design]*",
-              "RelativeToolTip": "FrmBanHang.cs [Design]*",
+              "ToolTip": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\FrmBanHang.cs [Design]",
+              "RelativeToolTip": "FrmBanHang.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-21T09:31:58.431Z",
               "EditorCaption": " [Design]",

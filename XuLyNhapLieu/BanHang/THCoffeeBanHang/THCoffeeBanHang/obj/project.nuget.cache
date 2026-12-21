@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "hVYPizILGPs=",
+  "dgSpecHash": "jh9SDEOKvNk=",
   "success": true,
-  "projectFilePath": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj",
+  "projectFilePath": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\admin\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\admin\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

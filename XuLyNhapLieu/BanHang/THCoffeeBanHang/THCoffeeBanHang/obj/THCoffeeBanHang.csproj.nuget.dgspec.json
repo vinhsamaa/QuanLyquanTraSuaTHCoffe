@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "B:\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj": {}
+    "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj": {}
   },
   "projects": {
-    "B:\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj": {
+    "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj",
+        "projectUniqueName": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj",
         "projectName": "THCoffeeBanHang",
-        "projectPath": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj",
+        "projectPath": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\THCoffeeBanHang.csproj",
         "packagesPath": "C:\\Users\\admin\\.nuget\\packages\\",
-        "outputPath": "B:\\THCoffeeBanHang\\THCoffeeBanHang\\obj\\",
+        "outputPath": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\BanHang\\THCoffeeBanHang\\THCoffeeBanHang\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

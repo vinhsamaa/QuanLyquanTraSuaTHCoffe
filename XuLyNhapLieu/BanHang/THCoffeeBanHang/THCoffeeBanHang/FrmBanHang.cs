@@ -408,4 +408,9 @@ public partial class FrmBanHang : Form
         f.Controls.Add(tb);
         f.ShowDialog(this);
     }
+
+    private void cboDanhMuc_SelectedIndexChanged(object sender, EventArgs e)
+    {
+
+    }
 }
