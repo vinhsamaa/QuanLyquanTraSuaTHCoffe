@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace modulenhaplieu.Properties
+namespace ModuleNhapLieu.Properties
 {
 
 

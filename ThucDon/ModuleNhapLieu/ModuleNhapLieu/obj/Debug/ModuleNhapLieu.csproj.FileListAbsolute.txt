@@ -1,0 +1,12 @@
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\bin\Debug\ModuleNhapLieu.exe.config
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\bin\Debug\ModuleNhapLieu.exe
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\bin\Debug\ModuleNhapLieu.pdb
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.csproj.AssemblyReference.cache
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.frmDanhMuc.resources
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.Properties.Resources.resources
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.csproj.GenerateResource.cache
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.csproj.CoreCompileInputs.cache
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.exe
+D:\NhomDilamcontyTraSua\ModuleNhapLieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.pdb
+D:\NhomDilamcontyTraSua\modulenhaplieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.frmSanPham.resources
+D:\NhomDilamcontyTraSua\modulenhaplieu\ModuleNhapLieu\obj\Debug\ModuleNhapLieu.frmCongThuc.resources

@@ -1,0 +1,91 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1C921D6F-381D-4136-B0D8-D1C6C10A855B}|ModuleNhapLieu\\ModuleNhapLieu.csproj|D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\modulenhaplieu\\frmcongthuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1C921D6F-381D-4136-B0D8-D1C6C10A855B}|ModuleNhapLieu\\ModuleNhapLieu.csproj|solutionrelative:modulenhaplieu\\frmcongthuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1C921D6F-381D-4136-B0D8-D1C6C10A855B}|ModuleNhapLieu\\ModuleNhapLieu.csproj|D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\modulenhaplieu\\frmcongthuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{1C921D6F-381D-4136-B0D8-D1C6C10A855B}|ModuleNhapLieu\\ModuleNhapLieu.csproj|solutionrelative:modulenhaplieu\\frmcongthuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1C921D6F-381D-4136-B0D8-D1C6C10A855B}|ModuleNhapLieu\\ModuleNhapLieu.csproj|D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\modulenhaplieu\\frmsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{1C921D6F-381D-4136-B0D8-D1C6C10A855B}|ModuleNhapLieu\\ModuleNhapLieu.csproj|solutionrelative:modulenhaplieu\\frmsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1C921D6F-381D-4136-B0D8-D1C6C10A855B}|ModuleNhapLieu\\ModuleNhapLieu.csproj|D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\modulenhaplieu\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{1C921D6F-381D-4136-B0D8-D1C6C10A855B}|ModuleNhapLieu\\ModuleNhapLieu.csproj|solutionrelative:modulenhaplieu\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frmCongThuc.cs",
+              "DocumentMoniker": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\ModuleNhapLieu\\frmCongThuc.cs",
+              "RelativeDocumentMoniker": "ModuleNhapLieu\\frmCongThuc.cs",
+              "ToolTip": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\ModuleNhapLieu\\frmCongThuc.cs",
+              "RelativeToolTip": "ModuleNhapLieu\\frmCongThuc.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T15:41:24.973Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmCongThuc.cs [Design]",
+              "DocumentMoniker": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\ModuleNhapLieu\\frmCongThuc.cs",
+              "RelativeDocumentMoniker": "ModuleNhapLieu\\frmCongThuc.cs",
+              "ToolTip": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\ModuleNhapLieu\\frmCongThuc.cs [Design]",
+              "RelativeToolTip": "ModuleNhapLieu\\frmCongThuc.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T15:27:52.052Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\ModuleNhapLieu\\Form1.cs",
+              "RelativeDocumentMoniker": "ModuleNhapLieu\\Form1.cs",
+              "ToolTip": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\ModuleNhapLieu\\Form1.cs [Design]",
+              "RelativeToolTip": "ModuleNhapLieu\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T06:57:08.921Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "frmSanPham.cs [Design]",
+              "DocumentMoniker": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\ModuleNhapLieu\\frmSanPham.cs",
+              "RelativeDocumentMoniker": "ModuleNhapLieu\\frmSanPham.cs",
+              "ToolTip": "D:\\NhomDilamcontyTraSua\\ModuleNhapLieu\\ModuleNhapLieu\\frmSanPham.cs [Design]",
+              "RelativeToolTip": "ModuleNhapLieu\\frmSanPham.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T10:28:15.843Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,0 @@
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\bin\Debug\modulenhaplieu.exe.config
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\bin\Debug\modulenhaplieu.exe
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\bin\Debug\modulenhaplieu.pdb
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\obj\Debug\modulenhaplieu.csproj.AssemblyReference.cache
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\obj\Debug\modulenhaplieu.Properties.Resources.resources
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\obj\Debug\modulenhaplieu.csproj.GenerateResource.cache
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\obj\Debug\modulenhaplieu.csproj.CoreCompileInputs.cache
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\obj\Debug\modulenhaplieu.exe
-B:\QuanLyquanTraSuaTHCoffe\ThucDon\modulenhaplieu\obj\Debug\modulenhaplieu.pdb
