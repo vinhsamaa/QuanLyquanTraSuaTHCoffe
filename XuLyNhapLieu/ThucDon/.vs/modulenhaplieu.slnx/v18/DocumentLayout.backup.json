@@ -1,10 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "B:\\QuanLyquanTraSuaTHCoffe\\ThucDon\\",
+  "WorkspaceRootPath": "B:\\QuanLyquanTraSuaTHCoffe\\XuLyNhapLieu\\ThucDon\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{29C6A863-A4E0-4FBF-B73C-FC47252B1DBD}|modulenhaplieu\\modulenhaplieu.csproj|B:\\QuanLyquanTraSuaTHCoffe\\ThucDon\\modulenhaplieu\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{29C6A863-A4E0-4FBF-B73C-FC47252B1DBD}|modulenhaplieu\\modulenhaplieu.csproj|solutionrelative:modulenhaplieu\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|B:\\QuanLyquanTraSuaTHCoffe\\ThucDon\\modulenhaplieu\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -37,12 +36,11 @@
               "DocumentIndex": 0,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "B:\\QuanLyquanTraSuaTHCoffe\\ThucDon\\modulenhaplieu\\Form1.cs",
-              "RelativeDocumentMoniker": "modulenhaplieu\\Form1.cs",
+              "RelativeDocumentMoniker": "..\\..\\ThucDon\\modulenhaplieu\\Form1.cs",
               "ToolTip": "B:\\QuanLyquanTraSuaTHCoffe\\ThucDon\\modulenhaplieu\\Form1.cs [Design]",
-              "RelativeToolTip": "modulenhaplieu\\Form1.cs [Design]",
+              "RelativeToolTip": "..\\..\\ThucDon\\modulenhaplieu\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-21T03:29:05.479Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             }
           ]
