@@ -8,9 +8,7 @@ namespace Quanlytrasua
     public class KetNoiSQL
     {
         private static string chuoiKetNoi =
-            @"Data Source=P201-GV\MISASME2017;
-              Initial Catalog=THCoffeeTea;
-              Integrated Security=True";
+            @"Data Source=localhost\SQLEXPRESS;Initial Catalog=THCoffeeTea;Integrated Security=True";
 
         public static SqlConnection GetConnection()
         {
